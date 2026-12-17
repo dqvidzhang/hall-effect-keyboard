@@ -2,6 +2,18 @@
 
 We're designing and building a keyboard from scratch. Each switch moves a magnet past a Hall effect sensor. The firmware will use the sensor reading to decide when a key is pressed or released.
 
+## Target requirements
+
+- [ ] Adjustable actuation point in 0.1 mm increments
+- [ ] Rapid Trigger
+- [ ] Plug-and-play USB
+- [ ] Each key sends the correct keycode
+- [ ] Reliable keypresses without missed or duplicate inputs
+- [ ] Multiple keys register at the same time
+- [ ] Solid physical build
+- [ ] PCB fits all 60% keyboard cases
+- [ ] 1000 Hz USB polling rate
+
 ## First milestone — one working key
 
 Before designing the full PCB, we'll build a one-key prototype that sends a keystroke over USB.
