@@ -14,14 +14,26 @@ We're designing and building a keyboard from scratch. Each switch moves a magnet
 - [ ] PCB fits all 60% keyboard cases
 - [ ] 1000 Hz USB polling rate
 
-## First milestone — one working key
+## Alpha milestone
 
-Before designing the full PCB, we'll build a one-key prototype that sends a keystroke over USB.
+Set the actuation depth for one switch and have it register as a USB keyboard key when the press reaches that depth.
 
-- [ ] Choose a magnetic switch, a compatible linear Hall effect sensor, and a USB-capable microcontroller with an analog input.
-- [ ] Mount the switch and sensor in a repeatable position. Record the sensor orientation and distance from the magnet so either of us can reproduce the setup.
-- [ ] Log readings at rest, halfway down, and at full travel over several presses. Check that the readings change consistently and leave enough room to distinguish a press from a release.
-- [ ] Set separate press and release thresholds from the measurements. Verify that holding the key produces one key-down event and releasing it produces one key-up event.
+```mermaid
+flowchart TD
+    A[Press the switch] --> B[Magnet moves and Hall sensor voltage changes]
+    B --> C[Microcontroller samples voltage with its ADC]
+    C --> D[Firmware converts the reading to travel in mm]
+    D --> E[Compare travel with press and release thresholds]
+    U[User sets actuation depth] --> E
+    E -->|Reaches actuation depth while released| F[Send USB key-down]
+    E -->|Rises past release point while pressed| G[Send USB key-up]
+```
+
+**Alpha test**
+
+- [ ] Set actuation to 1.0 mm. Press to 1.5 mm and verify one key-down, then release and verify one key-up.
+- [ ] Set actuation to 2.0 mm. Press to 1.5 mm again and verify the key stays released.
+- [ ] Continue to 2.0 mm and verify one key-down. Hold it steady, then release and verify one key-up.
 
 ## Decisions to make together
 
