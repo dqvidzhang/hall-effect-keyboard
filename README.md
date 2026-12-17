@@ -48,3 +48,7 @@ flowchart TD
 ## Sharing prototype results
 
 For each hardware revision, record the part numbers, wiring, firmware commit, and measured readings together. Include a photo or sketch of the sensor placement so we can compare results across builds.
+
+## Sources
+
+- [Proofscene — Inside a Mechanical Keyboard](https://proofscene.com/inside/mechanical-keyboard/)
